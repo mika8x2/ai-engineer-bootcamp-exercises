@@ -106,9 +106,9 @@ Would you trust this app, fix it, or throw it out? Give two reasons, each with a
 You direct an assistant to fix one problem in `model.py`, then check its work.
 
 - What I asked (paste your message to the assistant):
-- What changed (which lines, in your own words):
-- What I predicted would happen when I ran it:
-- What happened:
+- What changed (which lines, in your own words): It was not returning any error message in case of an error. ?
+- What I predicted would happen when I ran it: I was not sure
+- What happened: ?
 
 ## Hand it in
 

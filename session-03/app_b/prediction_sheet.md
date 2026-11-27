@@ -76,9 +76,9 @@ In `settings.json`, line 16, change `"temperature"` to `"temperatur"`. The setti
 
 In `settings.json`, line 6, change `"tone"` to `"tonee"`. You run the app and send a message. What happens? Is it the same as question 5?
 
-- My prediction:
+- My prediction: ?
 - How to check: Make the change, save, run the app, and send two messages. Type `quit`. Then undo the change and save.
-- What happened:
+- What happened:python main.py
 - The line that explains it (file and line number):
 
 ## My score
@@ -95,12 +95,31 @@ Would you trust this app, fix it, or throw it out? Give two reasons, each with a
 
 ## Part 3: The fix (studio)
 
+Assistant used: Claude
+Hi
 You direct an assistant to fix one problem in `model.py`, then check its work.
 
-- What I asked (paste your message to the assistant):
-- What changed (which lines, in your own words):
-- What I predicted would happen when I ran it:
-- What happened:
+- What I asked (paste your message to the assistant):  def build_messages(settings, history):
+    """Put the system prompt in front of the conversation so far."""
+    system_message = {"role": "system", "content": build_system_prompt(settings)}
+    return [system_message] + history
+- What changed (which lines, in your own words): ? My last message already answers that request. The function there is the one to use:
+
+python
+def build_messages(settings, history):
+    """Put the system prompt in front of the most recent turns of the conversation."""
+    system_message = {"role": "system", "content": build_system_prompt(settings)}
+    max_turns = settings["history"]["max_turns"]
+    recent = history[-(max_turns * 2):]
+    return [system_message] + recent
+
+What changed and why, in short:
+
+It now reads max_turns from the settings. The old code never used that setting.
+It keeps only the last max_turns × 2 messages of the history, because each turn is your message plus Sage's reply.
+The system message is still sent first.
+- What I predicted would happen when I ran it: I was not sure. Feel a little behind. 
+- What happened: I am not sure. It is now showing that it sent 5 messages at turn 5 instead of more because it is no longer showing the whole message history. 
 
 ## Hand it in
 
